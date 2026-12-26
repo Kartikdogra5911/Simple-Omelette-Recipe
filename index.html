@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple omelette recipe with preparation time, ingredients, instructions, and nutrition information.">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <title>Simple Omelette Recipe</title>
+  <style>
+    @font-face {
+      font-family: "Young Serif";
+      src: url("./assets/fonts/young-serif/YoungSerif-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Outfit";
+      src: url("./assets/fonts/outfit/Outfit-VariableFont_wght.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light;
+      --white: hsl(0, 0%, 100%);
+      --stone-100: hsl(30, 54%, 90%);
+      --stone-150: hsl(30, 18%, 87%);
+      --stone-600: hsl(30, 10%, 34%);
+      --stone-900: hsl(24, 5%, 18%);
+      --brown-800: hsl(14, 45%, 36%);
+      --rose-50: hsl(330, 100%, 98%);
+      --rose-800: hsl(332, 51%, 32%);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--stone-100);
+      color: var(--stone-600);
+      font-family: "Outfit", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .recipe-card {
+      width: min(100%, 736px);
+      margin: 123px auto 40px;
+      padding: 40px;
+      border-radius: 24px;
+      background: var(--white);
+    }
+
+    .recipe-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+
+    h1, h2, p { margin-top: 0; }
+
+    h1, h2 {
+      color: var(--brown-800);
+      font-family: "Young Serif", Georgia, serif;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    h1 {
+      margin: 36px 0 20px;
+      color: var(--stone-900);
+      font-size: clamp(2.2rem, 5vw, 2.5rem);
+    }
+
+    /* I tried a bigger gap first, then changed it later. */
+    .intro { margin-bottom: 34px; }
+    .intro { margin-bottom: 30px; }
+
+    .preparation {
+      margin: 0 0 32px;
+      padding: 24px 28px;
+      border-radius: 12px;
+      background: var(--rose-50);
+    }
+
+    .preparation h2 {
+      margin: 0 0 12px;
+      color: var(--rose-800);
+      font-family: "Outfit", Arial, sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    ul, ol { margin: 0; padding-left: 24px; }
+    li { padding-left: 16px; }
+    li + li { margin-top: 8px; }
+    li::marker { color: var(--brown-800); font-weight: 700; }
+    .preparation li::marker { color: var(--rose-800); }
+    strong { color: var(--stone-600); font-weight: 700; }
+
+    .recipe-section {
+      padding-bottom: 28px;
+      margin-bottom: 30px;
+      border-bottom: 1px solid var(--stone-150);
+    }
+
+    .recipe-section h2, .nutrition h2 {
+      margin-bottom: 20px;
+      font-size: 1.75rem;
+    }
+
+    .nutrition > p { margin-bottom: 16px; }
+    .nutrition-table { width: 100%; border-collapse: collapse; }
+    .nutrition-table tr + tr { border-top: 1px solid var(--stone-150); }
+    .nutrition-table th, .nutrition-table td {
+      width: 50%;
+      padding: 12px 32px;
+      text-align: left;
+      font-weight: 400;
+    }
+    .nutrition-table td { color: var(--brown-800); font-weight: 700; }
+
+    .attribution {
+      margin: 0 auto 24px;
+      padding: 0 16px;
+      color: var(--stone-600);
+      font-size: 0.6875rem;
+      text-align: center;
+    }
+    .attribution a { color: var(--brown-800); }
+
+    @media (max-width: 600px) {
+      body { background: var(--white); }
+      .recipe-card {
+        width: 100%;
+        margin: 0 auto;
+        padding: 0 32px 32px;
+        border-radius: 0;
+      }
+      .recipe-photo {
+        width: calc(100% + 64px);
+        max-width: none;
+        margin-left: -32px;
+        border-radius: 0;
+      }
+      h1 { margin-top: 36px; font-size: 2.25rem; }
+      .preparation { padding: 22px 24px; }
+      .nutrition-table th, .nutrition-table td { padding-right: 16px; padding-left: 32px; }
+      .attribution { margin-bottom: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="recipe-card">
+    <img class="recipe-photo" src="./assets/images/image-omelette.jpeg" alt="A golden omelette folded on a white plate, garnished with herbs">
+
+    <header>
+      <h1>Simple Omelette Recipe</h1>
+      <p class="intro">A quick and tasty meal for any time of day. This classic omelette starts with beaten eggs and can be filled with cheese, vegetables, meat, or fresh herbs.</p>
+    </header>
+
+    <section class="preparation" aria-labelledby="preparation-title">
+      <h2 id="preparation-title">Preparation time</h2>
+      <ul>
+        <li><strong>Total:</strong> About 12 minutes</li>
+        <li><strong>Preparation:</strong> 5 minutes</li>
+        <li><strong>Cooking:</strong> 7 minutes</li>
+      </ul>
+    </section>
+
+    <section class="recipe-section" aria-labelledby="ingredients-title">
+      <h2 id="ingredients-title">Ingredients</h2>
+      <ul>
+        <li>2-3 large eggs</li>
+        <li>Salt and pepper, as needed</li>
+        <li>2 teaspoons of butter or oil</li>
+        <li>Optional fillings: cheese, chopped vegetables, cooked meat, or herbs</li>
+      </ul>
+    </section>
+
+    <section class="recipe-section" aria-labelledby="instructions-title">
+      <h2 id="instructions-title">Instructions</h2>
+      <ol>
+        <li><strong>Beat the eggs:</strong> Whisk the eggs in a bowl with salt and pepper until blended. Add a little milk or water if you want a softer texture.</li>
+        <li><strong>Heat the pan:</strong> Warm a non-stick pan over medium heat, then add the butter or oil.</li>
+        <li><strong>Cook the eggs:</strong> When the butter has melted, pour in the eggs and gently tilt the pan so they spread evenly.</li>
+        <li><strong>Add fillings:</strong> Once the edges are set and the center is still a little soft, place your chosen fillings over one side.</li>
+        <li><strong>Fold and finish:</strong> Fold the omelette over the filling and let it cook for about one more minute.</li>
+        <li><strong>Serve:</strong> Slide it onto a plate and enjoy while it is warm.</li>
+      </ol>
+    </section>
+
+    <section class="nutrition" aria-labelledby="nutrition-title">
+      <h2 id="nutrition-title">Nutrition</h2>
+      <p>Approximate nutrition per serving, before adding any optional fillings.</p>
+      <table class="nutrition-table">
+        <tbody>
+          <tr><th scope="row">Calories</th><td>280kcal</td></tr>
+          <tr><th scope="row">Carbs</th><td>1g</td></tr>
+          <tr><th scope="row">Protein</th><td>19g</td></tr>
+          <tr><th scope="row">Fat</th><td>22g</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+    Coded by <a href="#">Kartik Dogra </a>.
+  </footer>
+</body>
+</html>
